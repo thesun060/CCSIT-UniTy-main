@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CCSIT UniTy – Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --fg: #e8eef5;
+      --muted: #a9b4c2;
+      --brand: #7cc4ff;
+      --card: #121821;
+      --outline: #223045;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+    }
+
+    .app {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: .04em;
+    }
+    .logo span { color: var(--brand); }
+
+    .nav { display: flex; gap: 12px; font-size: .9rem; }
+    .nav-link {
+      color: var(--fg);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: background .15s ease;
+    }
+    .nav-link:hover {
+      background: #0f1723;
+      color: #fff;
+    }
+    .nav-link.active {
+      background: var(--brand);
+      color: #020617;
+      font-weight: 600;
+    }
+
+    /* PAGE */
+    .page-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .page-subtitle {
+      color: var(--muted);
+      margin-bottom: 30px;
+    }
+
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--outline);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 16px 32px rgba(0,0,0,0.35);
+    }
+
+    /* LEFT – SUMMARY */
+    .profile-summary {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: var(--brand);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: #020617;
+    }
+
+    .user-name {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .user-role {
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    .user-meta {
+      margin: 4px 0;
+      font-size: .92rem;
+      color: var(--muted);
+    }
+
+    /* RIGHT – SETTINGS LIST */
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .settings-item {
+      background: #0f1723;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--outline);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+      font-size: .93rem;
+    }
+
+    .settings-item:hover {
+      background: #16202d;
+    }
+
+    .settings-item.active {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 1px rgba(124,196,255,.3);
+    }
+
+    .logout-btn {
+      margin-top: 14px;
+      padding: 10px 16px;
+      background: #ff5e5e;
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: .9rem;
+      transition: background .15s ease, transform .08s ease;
+    }
+    .logout-btn:hover { background: #ff3b3b; }
+    .logout-btn:active { transform: scale(.97); }
+
+    /* BOTTOM – DETAIL PANELS */
+    .panels {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px 40px;
+    }
+
+    .settings-panel {
+      display: none;
+    }
+
+    .settings-panel.active {
+      display: block;
+    }
+
+    .panel-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .panel-desc {
+      font-size: .9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 18px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: .85rem;
+    }
+
+    .form-field label {
+      color: var(--muted);
+    }
+
+    .input {
+      background: #0f1723;
+      border-radius: 10px;
+      border: 1px solid var(--outline);
+      padding: 9px 11px;
+      font-size: .9rem;
+      color: var(--fg);
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+    .input::placeholder {
+      color: var(--muted);
+    }
+
+    .input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 1px rgba(124,196,255,.25);
+    }
+
+    .btn-row {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-save {
+      border-radius: 999px;
+      padding: 9px 18px;
+      border: none;
+      background: var(--brand);
+      color: #020617;
+      font-weight: 500;
+      font-size: .9rem;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(124,196,255,.45);
+      transition: background .15s ease, transform .08s ease;
+    }
+
+    .btn-save:hover { background: #9ad7ff; }
+    .btn-save:active { transform: scale(.97); }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 9px 16px;
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--fg);
+      font-size: .9rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 800px) {
+      .profile-layout { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .page-container,
+      .panels { padding-inline: 16px; }
+    }
+
+    /* FOOTER */
+    .footer {
+      border-top: 1px solid var(--outline);
+      color: var(--muted);
+      padding: 18px;
+      text-align: center;
+      font-size: .8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">CCSIT <span>UniTy</span></div>
+
+        <nav class="nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="communities.html" class="nav-link">Communities</a>
+          <a href="map.html" class="nav-link">Campus Map</a>
+          <a href="profile.html" class="nav-link active">Profile</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+      <div class="page-container">
+        <h1 class="page-title">Your Profile</h1>
+        <p class="page-subtitle">View and update your CCSIT UniTy account details.</p>
+
+        <div class="profile-layout">
+          <!-- LEFT – SUMMARY -->
+          <section class="card">
+            <div class="profile-summary">
+              <div class="avatar">R</div>
+              <div>
+                <div class="user-name">Razan Al-Student</div>
+                <div class="user-role">CCSIT Student · IT Department</div>
+              </div>
+            </div>
+
+            <div class="user-meta">Email: razan.students@ccsit.edu.sa</div>
+            <div class="user-meta">ID: 441234567</div>
+            <div class="user-meta">Level: 7th level</div>
+          </section>
+
+          <!-- RIGHT – SETTINGS LIST -->
+          <section class="card">
+            <div class="section-title">Account Settings</div>
+
+            <div class="settings-item active" data-panel="edit">
+              Edit profile information
+            </div>
+            <div class="settings-item" data-panel="password">
+              Change password
+            </div>
+            <div class="settings-item" data-panel="notifications">
+              Notification preferences
+            </div>
+            <div class="settings-item" data-panel="privacy">
+              Privacy &amp; security
+            </div>
+
+            <button class="logout-btn">Logout</button>
+          </section>
+        </div>
+      </div>
+
+      <!-- DETAIL PANELS -->
+      <section class="panels">
+        <!-- Edit profile panel -->
+        <div class="card settings-panel active" id="panel-edit">
+          <h2 class="panel-title">Edit profile information</h2>
+          <p class="panel-desc">
+            Update your basic information. These details help other CCSIT students recognize you.
+          </p>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fullName">Full name</label>
+              <input id="fullName" class="input" type="text" placeholder="Razan Al-Student" />
+            </div>
+
+            <div class="form-field">
+              <label for="studentId">Student ID</label>
+              <input id="studentId" class="input" type="text" placeholder="441234567" />
+            </div>
+
+            <div class="form-field">
+              <label for="dept">Department</label>
+              <input id="dept" class="input" type="text" placeholder="Information Technology" />
+            </div>
+
+            <div class="form-field">
+              <label for="level">Level</label>
+              <input id="level" class="input" type="text" placeholder="7th level" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-save">Save changes</button>
+            <button class="btn-ghost">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Change password -->
+        <div class="card settings-panel" id="panel-password">
+          <h2 class="panel-title">Change password</h2>
+          <p class="panel-desc">
+            For security, choose a strong password that you do not use on other websites.
+          </p>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="currentPass">Current password</label>
+              <input id="currentPass" class="input" type="password" />
+            </div>
+
+            <div class="form-field">
+              <label for="newPass">New password</label>
+              <input id="newPass" class="input" type="password" />
+            </div>
+
+            <div class="form-field">
+              <label for="confirmPass">Confirm new password</label>
+              <input id="confirmPass" class="input" type="password" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-save">Update password</button>
+            <button class="btn-ghost">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="card settings-panel" id="panel-notifications">
+          <h2 class="panel-title">Notification preferences</h2>
+          <p class="panel-desc">
+            Choose how you want to receive notifications from CCSIT UniTy.
+          </p>
+
+          <div class="form-field">
+            <label>
+              <input type="checkbox" /> Email me about new community posts
+            </label>
+          </div>
+          <div class="form-field">
+            <label>
+              <input type="checkbox" /> Email me about direct replies to my questions
+            </label>
+          </div>
+          <div class="form-field">
+            <label>
+              <input type="checkbox" /> Send me weekly summary of activity
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-save">Save preferences</button>
+            <button class="btn-ghost">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Privacy -->
+        <div class="card settings-panel" id="panel-privacy">
+          <h2 class="panel-title">Privacy &amp; security</h2>
+          <p class="panel-desc">
+            Control what other students can see about your profile and how your data is used.
+          </p>
+
+          <div class="form-field">
+            <label for="profileVisibility">Profile visibility</label>
+            <select id="profileVisibility" class="input">
+              <option>Visible to CCSIT students</option>
+              <option>Only visible to my communities</option>
+              <option>Private</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>
+              <input type="checkbox" /> Allow others to message me through CCSIT UniTy
+            </label>
+          </div>
+
+          <div class="form-field">
+            <label>
+              <input type="checkbox" /> Show my joined communities on my profile
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-save">Save privacy settings</button>
+            <button class="btn-ghost">Cancel</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      © 2025 CCSIT UniTy Team — Student Project
+    </footer>
+  </div>
+
+  <script>
+    // تبديل الواجهة حسب الزر
+    const settingItems = document.querySelectorAll('.settings-item');
+    const panels = document.querySelectorAll('.settings-panel');
+
+    settingItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const target = item.dataset.panel;
+
+        // فعّل الزر
+        settingItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+
+        // فعّل البانل
+        panels.forEach(panel => {
+          panel.classList.toggle('active', panel.id === `panel-${target}`);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
